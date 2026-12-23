@@ -5,8 +5,15 @@ import { readFileSync, readdirSync } from "node:fs";
 const SKILLS = { "biq-market-brief": ["brief", 0.01], "biq-event-calendar": ["calendar", 0.03], "biq-macro": ["macro", 0.05] };
 const root = new URL("../skills/", import.meta.url);
 
-test("repo ships exactly the three skills", () => {
-  assert.deepEqual(readdirSync(root).sort(), Object.keys(SKILLS).sort());
+test("repo ships the three data skills plus biq-pre-trade-check", () => {
+  assert.deepEqual(readdirSync(root).sort(), [...Object.keys(SKILLS), "biq-pre-trade-check"].sort());
+});
+
+test("biq-pre-trade-check: frontmatter + identical bundled client", () => {
+  const md = readFileSync(new URL("biq-pre-trade-check/SKILL.md", root), "utf8");
+  assert.match(md, /^---\nname: biq-pre-trade-check\ndescription: .{40,}\n/);
+  assert.equal(readFileSync(new URL("biq-pre-trade-check/scripts/biq-client.mjs", root), "utf8"),
+    readFileSync(new URL("biq-market-brief/scripts/biq-client.mjs", root), "utf8"));
 });
 
 for (const [name, [script, price]] of Object.entries(SKILLS)) {

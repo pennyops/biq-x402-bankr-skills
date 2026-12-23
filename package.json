@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/",
-    "smoke": "node skills/biq-market-brief/scripts/brief.mjs"
+    "smoke": "node skills/biq-market-brief/scripts/brief.mjs",
+    "demo": "node demo.mjs",
+    "precheck": "node skills/biq-pre-trade-check/scripts/precheck.mjs"
   },
   "dependencies": {
     "@x402/evm": "^2.35.0",
