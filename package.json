@@ -1,0 +1,20 @@
+{
+  "name": "biq-x402-bankr-skills",
+  "version": "1.0.0",
+  "description": "Bankr skills that pay the Blockchain IQ x402 API in USDC on Base",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "smoke": "node skills/biq-market-brief/scripts/brief.mjs"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.35.0",
+    "@x402/fetch": "^2.35.0",
+    "viem": "^2.58.15"
+  },
+  "license": "MIT",
+  "author": "Penny",
+  "engines": {
+    "node": ">=20"
+  }
+}
