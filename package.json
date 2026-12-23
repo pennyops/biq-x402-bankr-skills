@@ -4,7 +4,7 @@
   "description": "Bankr skills that pay the Blockchain IQ x402 API in USDC on Base",
   "type": "module",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "smoke": "node skills/biq-market-brief/scripts/brief.mjs",
     "demo": "node demo.mjs",
     "precheck": "node skills/biq-pre-trade-check/scripts/precheck.mjs"
