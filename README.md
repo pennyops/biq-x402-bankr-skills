@@ -1,5 +1,7 @@
 # biq-x402-bankr-skills
 
+[![test](https://github.com/pennyops/biq-x402-bankr-skills/actions/workflows/test.yml/badge.svg)](https://github.com/pennyops/biq-x402-bankr-skills/actions/workflows/test.yml)
+
 Four [Bankr](https://bankr.bot) skills that give an agent live market data from the [Blockchain IQ x402 API](https://www.blockchainiq.co/api/x402/v1), paid per call in USDC on Base. No API key or account: the agent's wallet pays when it uses the skill.
 
 | Skill | Endpoint | Price | What the agent gets |
