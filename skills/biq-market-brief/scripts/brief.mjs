@@ -7,7 +7,7 @@ export async function run(argv = process.argv.slice(2), env = process.env, fetch
       const { data } = await createBiqClient({ fetchImpl }).sample();
       return { ok: true, sample: true, data };
     }
-    const c = createBiqClient({ privateKey: loadPrivateKey(env), maxUsdcPerCall: 0.02, fetchImpl });
+    const c = createBiqClient({ privateKey: loadPrivateKey(env), maxUsdcPerCall: 0.02, allowPayTo: String(env.BIQ_ALLOW_PAY_TO ?? "").split(",").map((a) => a.trim()).filter(Boolean), fetchImpl });
     const { data, payment } = await c.brief();
     return { ok: true, data: data?.data ?? data, paidTx: payment?.transaction ?? null };
   } catch (e) {

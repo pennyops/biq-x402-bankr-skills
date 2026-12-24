@@ -44,3 +44,10 @@ test("network errors are wrapped", async () => {
   const c = createBiqClient({ fetchImpl: async () => { throw new Error("ECONNRESET"); } });
   await assert.rejects(c.sample(), (e) => e.code === "NETWORK");
 });
+
+test("allowPayTo refuses an unknown seller (PAYTO_NOT_ALLOWED) and accepts a listed one", () => {
+  const ok = makeSelector(50000, null, ["0x617DA9383FBA67E86137BC4924B8B7E400FB7C9E"]);
+  assert.equal(ok(2, [opt("10000")]).amount, "10000");
+  const bad = makeSelector(50000, null, ["0x000000000000000000000000000000000000dEaD"]);
+  assert.throws(() => bad(2, [opt("10000")]), (e) => e instanceof BiqError && e.code === "PAYTO_NOT_ALLOWED");
+});

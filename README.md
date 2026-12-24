@@ -66,9 +66,10 @@ Output is one line of JSON: `{ "ok": true, "data": ..., "paidTx": "0x..." }` on 
 What the script does about money:
 
 - **Spend cap.** Each script refuses to sign if the server quotes more than 2x the list price (`OVER_CAP`).
+- **Seller allowlist (opt-in).** Set `BIQ_ALLOW_PAY_TO` (comma list of seller payout wallets) and every script refuses a quote whose `payTo` is not listed, before signing (`PAYTO_NOT_ALLOWED`). Checked live 2026-12-23 with a non-matching list: refused, nothing paid.
 - **Base USDC only.** The payment selector accepts only USDC (`0x8335...2913`) on Base (`eip155:8453`).
 - **Receipts.** Every paid result includes the Base settlement tx hash (`paidTx`).
-- **Typed failures.** `NO_KEY`, `BAD_KEY`, `OVER_CAP`, `NO_BASE_USDC`, `PAYMENT_REJECTED`, `UNAVAILABLE` (503, not charged), `NETWORK`, `HTTP`.
+- **Typed failures.** `NO_KEY`, `BAD_KEY`, `OVER_CAP`, `PAYTO_NOT_ALLOWED`, `NO_BASE_USDC`, `PAYMENT_REJECTED`, `UNAVAILABLE` (503, not charged), `NETWORK`, `HTTP`.
 - **No secrets in the repo.** The key comes only from `BIQ_PRIVATE_KEY`. Use a dedicated hot wallet holding a little USDC; no ETH is needed because payments are EIP-3009 authorizations settled by the facilitator.
 
 Payments use the official x402 client packages (`@x402/fetch`, `@x402/evm`). Each skill folder is self-contained (its own copy of `biq-client.mjs`), so a single folder can be copied on its own; a test checks the copies stay identical.

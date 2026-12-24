@@ -9,7 +9,7 @@ export async function run(argv = process.argv.slice(2), env = process.env, fetch
   try {
     if (!["btc", "eth", "sol", "xrp"].includes(asset)) return { ok: false, code: "BAD_ARGS", error: "asset must be btc, eth, sol or xrp" };
     if (!(horizonHours > 0 && horizonHours <= 24 * 90)) return { ok: false, code: "BAD_ARGS", error: "horizonHours must be 1..2160" };
-    const c = createBiqClient({ privateKey: loadPrivateKey(env), maxUsdcPerCall: 0.06, fetchImpl });
+    const c = createBiqClient({ privateKey: loadPrivateKey(env), maxUsdcPerCall: 0.06, allowPayTo: String(env.BIQ_ALLOW_PAY_TO ?? "").split(",").map((a) => a.trim()).filter(Boolean), fetchImpl });
     const paidTx = [];
     const b = await c.brief();
     paidTx.push(b.payment?.transaction ?? null);
